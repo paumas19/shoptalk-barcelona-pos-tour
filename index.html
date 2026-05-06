@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barcelona POS Store Tour — Shoptalk Europe 2026</title>
+  <style>
+    :root {
+      --green: #008060;
+      --bg: #0a0a0a;
+      --card: #141414;
+      --border: #222;
+      --text: #f0f0f0;
+      --muted: #666;
+      --muted2: #444;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1a1a1a;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 52px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      opacity: .92;
+    }
+    .nav-logo:hover { opacity: 1; }
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background: #2a2a2a;
+      flex-shrink: 0;
+    }
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-hoods {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .nav-hood {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--c, var(--green));
+      background: rgba(0,128,96,.08);
+      border: 1px solid rgba(0,128,96,.15);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .nav-hood:hover {
+      background: rgba(0,128,96,.18);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 56px 24px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,128,96,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .hero-left { flex: 1; }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+    .hero-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--green);
+    }
+    .hero-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 480px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .stat {
+      text-align: center;
+      padding: 16px 20px;
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 12px;
+      min-width: 80px;
+    }
+    .stat-num {
+      display: block;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+    .stat-lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* CONTENT */
+    .content {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+
+    /* SECTION */
+    section {
+      margin-bottom: 48px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .section-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -.4px;
+    }
+    .section-count {
+      font-size: 12px;
+      color: var(--muted2);
+      margin-left: auto;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .15s, transform .1s;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent, #252525);
+    }
+    .card:hover {
+      border-color: var(--accent, #333);
+      transform: translateY(-1px);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .card-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -.2px;
+      line-height: 1.3;
+      flex: 1;
+    }
+    .pill {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+    .card-hood {
+      font-size: 10px;
+      font-weight: 500;
+    }
+    .card-addr {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .card-maps {
+      font-size: 10px;
+      color: var(--green);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* CTA */
+    .cta {
+      background: var(--green);
+      padding: 32px 24px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .cta-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,.85);
+      margin-bottom: 4px;
+    }
+    .cta-link {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.5px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner { flex-direction: column; }
+      .hero-stats { flex-wrap: wrap; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .nav-hoods { display: none; }
+    }
+    
+    /* NEAR ME CTA BANNER */
+    .nearme-banner {
+      background: linear-gradient(135deg, #0d1f1a 0%, #0a0a0a 60%);
+      border-top: 1px solid #1a2e26;
+      border-bottom: 1px solid #1a2e26;
+      padding: 40px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .nearme-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 120% at 50% 0%, rgba(0,128,96,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .nearme-banner-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .nearme-banner-icon {
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .nearme-banner-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .nearme-banner-title {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .nearme-banner-title em {
+      font-style: normal;
+      color: var(--green);
+    }
+    .nearme-banner-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .nearme-banner-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nearme-count-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #nearme-count {
+      font-size: 12px;
+      font-weight: 600;
+      background: #141414;
+      color: var(--text);
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    #nearme-btn {
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity .15s, transform .1s;
+      letter-spacing: -.2px;
+    }
+    #nearme-btn:hover { opacity: .88; transform: translateY(-1px); }
+    #nearme-btn:disabled { opacity: .55; transform: none; cursor: default; }
+
+    /* NEAR ME RESULTS */
+    body.nearme-active .content > section { display:none; }
+    body.nearme-active #nearme-overlay { display:block !important; }
+    body.nearme-active .nearme-banner-controls { display:none; }
+    body.nearme-active .nearme-banner-desc { display:none; }
+    body.nearme-active #nearme-exit { display:flex !important; }
+    #nearme-overlay { display:none; }
+    #nearme-exit {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      margin: 0 auto;
+      font-size: 12px;
+      font-weight: 600;
+      background: #1a1a1a;
+      color: #aaa;
+      border: 1px solid #2a2a2a;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    #nearme-exit:hover { background: #222; }
+    .dist-badge {
+      display:inline-block;
+      font-size:9px;
+      font-weight:600;
+      color:#00c896;
+      background:rgba(0,200,150,.1);
+      border:1px solid rgba(0,200,150,.2);
+      border-radius:999px;
+      padding:1px 6px;
+      margin-top:2px;
+      white-space:nowrap;
+    }
+    #nearme-title {
+      font-size:13px;
+      font-weight:600;
+      color:var(--muted);
+      margin-bottom:20px;
+      padding-bottom:12px;
+      border-bottom:1px solid #1a1a1a;
+    }
+    @media (max-width: 640px) {
+      .nearme-banner { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <svg height="22" viewBox="0 0 446.3 127.5" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:#fff;">
+      <path d="M154.3,70.9c-3.8-2.1-5.8-3.8-5.8-6.2c0-3.1,2.7-5,7-5c5,0,9.4,2.1,9.4,2.1l3.5-10.7c0,0-3.2-2.5-12.7-2.5c-13.2,0-22.4,7.6-22.4,18.2c0,6,4.3,10.6,10,13.9c4.6,2.6,6.2,4.5,6.2,7.2c0,2.9-2.3,5.2-6.6,5.2c-6.4,0-12.4-3.3-12.4-3.3l-3.7,10.7c0,0,5.6,3.7,14.9,3.7c13.6,0,23.3-6.7,23.3-18.7C165.2,78.9,160.2,74.3,154.3,70.9z"/>
+      <path d="M208.5,48.4c-6.7,0-11.9,3.2-16,8l-0.2-0.1l5.8-30.4h-15.1l-14.7,77.3h15.1l5-26.4c2-10,7.1-16.1,11.9-16.1c3.4,0,4.7,2.3,4.7,5.6c0,2.1-0.2,4.6-0.7,6.7l-5.7,30.3h15.1l5.9-31.2c0.7-3.3,1.1-7.2,1.1-9.9C220.8,53.5,216.3,48.4,208.5,48.4z"/>
+      <path d="M255,48.4c-18.2,0-30.3,16.4-30.3,34.7c0,11.7,7.2,21.2,20.8,21.2c17.9,0,29.9-16,29.9-34.7C275.5,58.7,269.2,48.4,255,48.4z M247.6,92.6c-5.2,0-7.3-4.4-7.3-9.9c0-8.7,4.5-22.8,12.7-22.8c5.4,0,7.1,4.6,7.1,9.1C260.1,78.4,255.6,92.6,247.6,92.6z"/>
+      <path d="M314.2,48.4c-10.2,0-16,9-16,9H298l0.9-8.1h-13.4c-0.7,5.5-1.9,13.8-3.1,20.1l-10.5,55.4H287l4.2-22.4h0.3c0,0,3.1,2,8.9,2c17.8,0,29.4-18.2,29.4-36.6C329.8,57.5,325.3,48.4,314.2,48.4z M299.8,92.9c-3.9,0-6.2-2.2-6.2-2.2l2.5-14.1c1.8-9.4,6.7-15.7,11.9-15.7c4.6,0,6,4.3,6,8.3C314,78.9,308.2,92.9,299.8,92.9z"/>
+      <path d="M351.4,26.6c-4.8,0-8.7,3.8-8.7,8.8c0,4.5,2.8,7.6,7.1,7.6h0.2c4.7,0,8.8-3.2,8.9-8.8C359,29.8,356,26.6,351.4,26.6z"/>
+      <polygon points="330.2,103.2 345.4,103.2 355.7,49.6 340.4,49.6"/>
+      <path d="M394.1,49.4h-10.5l0.5-2.5c0.9-5.2,3.9-9.8,9-9.8c2.7,0,4.8,0.8,4.8,0.8l3-11.8c0,0-2.6-1.3-8.2-1.3c-5.4,0-10.7,1.5-14.8,5c-5.2,4.4-7.6,10.7-8.8,17.1l-0.4,2.5h-7l-2.2,11.4h7l-8,42.3h15.1l8-42.3h10.4L394.1,49.4z"/>
+      <path d="M430.5,49.6c0,0-9.5,23.8-13.7,36.8h-0.2c-0.3-4.2-3.7-36.8-3.7-36.8H397l9.1,49.2c0.2,1.1,0.1,1.8-0.3,2.5c-1.8,3.4-4.7,6.7-8.2,9.1c-2.8,2.1-6,3.4-8.5,4.3l4.2,12.8c3.1-0.7,9.4-3.2,14.8-8.2c6.9-6.5,13.3-16.4,19.8-30l18.5-39.7H430.5z"/>
+      <path d="M72,124.3l37.4-8.1c0,0-13.5-91.3-13.6-91.9c-0.1-0.6-0.6-1-1.1-1c-0.5,0-10-0.7-10-0.7s-6.6-6.6-7.4-7.3c-0.2-0.2-0.4-0.3-0.6-0.4L72,124.3z"/>
+      <path d="M75.1,14.7c-0.1,0-0.3,0.1-0.4,0.1c-0.1,0-1.5,0.4-3.7,1.1c-2.2-6.4-6.1-12.3-13-12.3c-0.2,0-0.4,0-0.6,0C55.4,1.1,53,0,50.9,0C34.8,0,27.1,20.1,24.7,30.3c-6.2,1.9-10.7,3.3-11.2,3.5c-3.5,1.1-3.6,1.2-4,4.5C9.1,40.7,0,111.2,0,111.2l70.3,13.2L75.1,14.7z M56.8,19.6c0,0.2,0,0.5,0,0.7c-3.9,1.2-8.2,2.5-12.4,3.8c2.4-9.2,6.9-13.7,10.8-15.4C56.2,11.3,56.8,14.8,56.8,19.6z M50.4,4.3c0.7,0,1.4,0.2,2.1,0.7c-5.1,2.4-10.7,8.5-13,20.7c-3.4,1.1-6.7,2.1-9.8,3C32.4,19.4,38.9,4.3,50.4,4.3z M53.2,58.6c0,0-4.2-2.2-9.2-2.2c-7.5,0-7.8,4.7-7.8,5.9c0,6.4,16.8,8.9,16.8,24c0,11.9-7.5,19.5-17.7,19.5c-12.2,0-18.4-7.6-18.4-7.6l3.3-10.8c0,0,6.4,5.5,11.8,5.5c3.5,0,5-2.8,5-4.8c0-8.4-13.8-8.8-13.8-22.6c0-11.6,8.3-22.9,25.2-22.9c6.5,0,9.7,1.9,9.7,1.9L53.2,58.6z M59.6,8c3.6,0.4,5.9,4.5,7.4,9.1c-1.8,0.6-3.8,1.2-6,1.9c0-0.4,0-0.8,0-1.3C61,13.8,60.5,10.6,59.6,8z"/>
+    </svg>
+  </a>
+  <div class="nav-divider"></div>
+  <span class="nav-badge">Shoptalk Europe 2026 &middot; Barcelona POS Tour</span>
+  <div class="nav-hoods">
+    <a href="#eixample" class="nav-hood" style="--c:#008060">Eixample</a><a href="#gracia" class="nav-hood" style="--c:#00956f">Gràcia</a><a href="#sarria-sant-gervasi" class="nav-hood" style="--c:#00aa7e">Sarrià-Sant Gervasi</a><a href="#ciutat-vella" class="nav-hood" style="--c:#00bf8d">Ciutat Vella</a><a href="#les-corts" class="nav-hood" style="--c:#33c99e">Les Corts</a><a href="#other" class="nav-hood" style="--c:#66d4af">Other Barrios</a>
+  </div>
+
+
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">POS Barcelona Store Tour</div>
+      <h1 class="hero-title">See Shopify POS <em>in&nbsp;action</em><br>across Barcelona.</h1>
+      <p class="hero-desc">
+        Discover these Shopify-powered merchants across the city during Shoptalk Europe 2026 and experience unified commerce — online and in-store — firsthand.
+      </p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">125</span>
+        <span class="stat-lbl">Locations</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">103+</span>
+        <span class="stat-lbl">Brands</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-lbl">Neighbourhoods</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nearme-banner">
+  <div class="nearme-banner-inner">
+    <span class="nearme-banner-icon">📍</span>
+    <div class="nearme-banner-label">Location-based discovery</div>
+    <h2 class="nearme-banner-title">Check your <em>nearest</em> locations</h2>
+    <p class="nearme-banner-desc">
+      Use your current location to instantly find the closest Shopify-powered stores — sorted by distance, ready to visit.
+    </p>
+    <div class="nearme-banner-controls">
+      <span class="nearme-count-label">Show nearest</span>
+      <select id="nearme-count">
+        <option value="5">5 stores</option>
+        <option value="10" selected>10 stores</option>
+        <option value="15">15 stores</option>
+        <option value="20">20 stores</option>
+        <option value="30">30 stores</option>
+      </select>
+      <button id="nearme-btn" onclick="nearMe()">Find stores near me</button>
+      <button id="nearme-exit" onclick="exitNearMe()">&#x2715; Back to all stores</button>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div id="nearme-overlay"><p id="nearme-title"></p><div class="grid" id="nearme-grid"></div></div></div>
+    <section id="eixample">
+      <div class="section-header">
+        <div class="section-dot" style="background:#008060"></div>
+        <h2 class="section-title">Eixample</h2>
+        <span class="section-count">37 stores</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=All+Yours%2C+Barcelona&query_place_id=ChIJH8B0b8WjpBIRD0YaT0UG-FI" target="_blank" style="--accent:#008060" data-lat="41.3907821" data-lng="2.165454">
+          <div class="card-top">
+            <span class="card-name">All Yours</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer del Consell de Cent, 308</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=ALOHAS%2C+Barcelona&query_place_id=ChIJTyRviJKjpBIRZQm-LVbTINw" target="_blank" style="--accent:#008060" data-lat="41.393937" data-lng="2.1592559">
+          <div class="card-top">
+            <span class="card-name">ALOHAS</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 113</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Bassal+Store%2C+Barcelona&query_place_id=ChIJaQWUVD2ZpBIRHgUHwBEFRVM" target="_blank" style="--accent:#008060" data-lat="41.3932195" data-lng="2.1592946">
+          <div class="card-top">
+            <span class="card-name">Bassal Store</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de Provença, 231</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Blue+Banana+Brand%2C+Barcelona&query_place_id=ChIJMcJ0b02jpBIRzyaGHEkdonA" target="_blank" style="--accent:#008060" data-lat="41.3948601" data-lng="2.1582589">
+          <div class="card-top">
+            <span class="card-name">Blue Banana Brand</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 32</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Bobo+Choses%2C+Barcelona&query_place_id=ChIJMYOpSQCjpBIRnUj0ov48M5E" target="_blank" style="--accent:#008060" data-lat="41.3930956" data-lng="2.1604111">
+          <div class="card-top">
+            <span class="card-name">Bobo Choses</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 97</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Carner+Barcelona%2C+Barcelona&query_place_id=ChIJKRXD2z-jpBIRhZfWhwbvMBk" target="_blank" style="--accent:#008060" data-lat="41.3912409" data-lng="2.168331">
+          <div class="card-top">
+            <span class="card-name">Carner Barcelona</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 77</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Carner+Barcelona%2C+Barcelona&query_place_id=ChIJi86R8ZuipBIRiUqtK1Ryhas" target="_blank" style="--accent:#008060" data-lat="41.3912409" data-lng="2.168331">
+          <div class="card-top">
+            <span class="card-name">Carner Barcelona</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de la Diputació, 266</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Casta%C3%B1er%2C+Barcelona&query_place_id=ChIJQ4t9Sq-jpBIRqV32xZddQ08" target="_blank" style="--accent:#008060" data-lat="41.3923522" data-lng="2.1630672">
+          <div class="card-top">
+            <span class="card-name">Castañer</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de València, 268</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Ci+Store+%2F%2C+Barcelona&query_place_id=ChIJOY4Tp5GjpBIRlbc0_REI1Tc" target="_blank" style="--accent:#008060" data-lat="41.395572" data-lng="2.1627644">
+          <div class="card-top">
+            <span class="card-name">Ci Store /</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de Provença, 304</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Closet%2C+Barcelona&query_place_id=ChIJW7o8ZzKjpBIRwbuFLbOrQrM" target="_blank" style="--accent:#008060" data-lat="41.3953383" data-lng="2.1598571">
+          <div class="card-top">
+            <span class="card-name">Closet</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer del Rosselló, 259</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Cocunat%2C+Barcelona&query_place_id=ChIJaYGQn0CjpBIR-dWSLRtqifA" target="_blank" style="--accent:#008060" data-lat="41.3944973" data-lng="2.1592244">
+          <div class="card-top">
+            <span class="card-name">Cocunat</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 110</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Cortana+Brides%2C+Barcelona&query_place_id=ChIJNZGmcf6ipBIRjPP7dIM0MOw" target="_blank" style="--accent:#008060" data-lat="41.3942425" data-lng="2.1610075">
+          <div class="card-top">
+            <span class="card-name">Cortana Brides</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de Provença, 290</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=ENTROPIA+Paperstore%2C+Barcelona&query_place_id=ChIJh889qJqipBIRz5vuScPx5K4" target="_blank" style="--accent:#008060" data-lat="41.3916394" data-lng="2.1547835">
+          <div class="card-top">
+            <span class="card-name">ENTROPIA Paperstore</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Stationery</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer d'Aribau, 127</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Futbolmania%2C+Barcelona&query_place_id=ChIJVysyDV6ipBIRTuecYV_Q8Qo" target="_blank" style="--accent:#008060" data-lat="41.37603" data-lng="2.1660141">
+          <div class="card-top">
+            <span class="card-name">Futbolmania</span>
+            <span class="pill" style="background:rgba(249,115,22,.1);color:#fb923c;border-color:rgba(249,115,22,.2)">Sports</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rda. de Sant Pau, 25</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Gimaguas%2C+Barcelona&query_place_id=ChIJJROJSG-jpBIRPVY95C2klJ4" target="_blank" style="--accent:#008060" data-lat="41.3950676" data-lng="2.1598411">
+          <div class="card-top">
+            <span class="card-name">Gimaguas</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer del Rosselló, 230</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Heylove%2C+Barcelona&query_place_id=ChIJzW3kH52ipBIR0KImDBUuLIg" target="_blank" style="--accent:#008060" data-lat="41.392583" data-lng="2.1474796">
+          <div class="card-top">
+            <span class="card-name">Heylove</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de Buenos Aires, 44</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=La+Llama+Store%2C+Barcelona&query_place_id=ChIJ6xCtboqipBIRGhzb2AxyUrA" target="_blank" style="--accent:#008060" data-lat="41.3782117" data-lng="2.1605456">
+          <div class="card-top">
+            <span class="card-name">La Llama Store</span>
+            <span class="pill" style="background:rgba(99,102,241,.1);color:#818cf8;border-color:rgba(99,102,241,.2)">Arts</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de Tamarit, 148</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=La+Manso%2C+Barcelona&query_place_id=ChIJ1wmIOviipBIRcLRktJk4-mc" target="_blank" style="--accent:#008060" data-lat="41.4309549" data-lng="2.2243706">
+          <div class="card-top">
+            <span class="card-name">La Manso</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer d'Enric Granados, 20</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Lebor+Gabala%2C+Barcelona&query_place_id=ChIJzVLApn2ipBIROnkm9rr_Yn0" target="_blank" style="--accent:#008060" data-lat="41.5366267" data-lng="2.2069213">
+          <div class="card-top">
+            <span class="card-name">Lebor Gabala</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de la Diputació, 37 - Interior</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Lorena+Canals%2C+Barcelona&query_place_id=ChIJq259ueCjpBIRfgZ-eVNUs4Q" target="_blank" style="--accent:#008060" data-lat="41.3940086" data-lng="2.1506824">
+          <div class="card-top">
+            <span class="card-name">Lorena Canals</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Av. Diagonal, 435</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Lupo%2C+Barcelona&query_place_id=ChIJhzhPU5KipBIRerSTGFmCoPY" target="_blank" style="--accent:#008060" data-lat="41.3934442" data-lng="2.1618712">
+          <div class="card-top">
+            <span class="card-name">Lupo</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de Mallorca, 257</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Maymoo%2C+Barcelona&query_place_id=ChIJYQOa0EOjpBIRP_yZbvo2Q24" target="_blank" style="--accent:#008060" data-lat="41.3906894" data-lng="2.1741568">
+          <div class="card-top">
+            <span class="card-name">Maymoo</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer del Bruc, 17</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Mietis+Barcelona+Store%2C+Barcelona&query_place_id=ChIJC-QDHbqjpBIR1FJ3t4YZYUI" target="_blank" style="--accent:#008060" data-lat="41.393339" data-lng="2.1643372">
+          <div class="card-top">
+            <span class="card-name">Mietis Barcelona Store</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de València, 276</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=MIG%2C+Barcelona&query_place_id=ChIJT9KDP9ujpBIRWGpIYMC4X24" target="_blank" style="--accent:#008060" data-lat="41.3845511" data-lng="2.161344">
+          <div class="card-top">
+            <span class="card-name">MIG</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Gran Via de les Corts Catalanes, 567</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Miphai%2C+Barcelona&query_place_id=ChIJP1J3wkejpBIRn8tMRNjGIbU" target="_blank" style="--accent:#008060" data-lat="41.3922289" data-lng="2.1628954">
+          <div class="card-top">
+            <span class="card-name">Miphai</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de València, 264</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Modini+Shop%2C+Barcelona&query_place_id=ChIJq6p6QpOipBIRN8e2xkUoPa8" target="_blank" style="--accent:#008060" data-lat="41.395235" data-lng="2.1636307">
+          <div class="card-top">
+            <span class="card-name">Modini Shop</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">C. de Pau Claris, 161</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Nunu+Barcelona%2C+Barcelona&query_place_id=ChIJobiivzGjpBIRMl57eGliQAE" target="_blank" style="--accent:#008060" data-lat="41.3938965" data-lng="2.1599398">
+          <div class="card-top">
+            <span class="card-name">Nunu Barcelona</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 102</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Oops+Nails+Bcn%2C+Barcelona&query_place_id=ChIJu0SU3_SjpBIRuxuQ1Iihv3E" target="_blank" style="--accent:#008060" data-lat="41.3788813" data-lng="2.1499593">
+          <div class="card-top">
+            <span class="card-name">Oops Nails Bcn</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer del Consell de Cent, 64</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Orlebar+Brown%2C+Barcelona&query_place_id=ChIJvc1H28WjpBIRq4rcb06C36Y" target="_blank" style="--accent:#008060" data-lat="41.391381" data-lng="2.166914">
+          <div class="card-top">
+            <span class="card-name">Orlebar Brown</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Pg. de Gràcia, 40</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Paloma+Wool%2C+Barcelona&query_place_id=ChIJHTMPOdBLF2oRoP5UTJ0IHg8" target="_blank" style="--accent:#008060" data-lat="41.3998369" data-lng="2.1717931">
+          <div class="card-top">
+            <span class="card-name">Paloma Wool</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Av. Diagonal, 360</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Pop-Up+Ecoalf+Rambla+Catalunya%2C+Barcelona&query_place_id=ChIJA8UowFOjpBIR19HNzE5na3c" target="_blank" style="--accent:#008060" data-lat="41.3937813" data-lng="2.1594694">
+          <div class="card-top">
+            <span class="card-name">Pop-Up Ecoalf Rambla Catalunya</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 109</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=San+Saru%2C+Barcelona&query_place_id=ChIJXwcuXUmjpBIRYWEak6rQ7xE" target="_blank" style="--accent:#008060" data-lat="41.3943899" data-lng="2.1608446">
+          <div class="card-top">
+            <span class="card-name">San Saru</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer de Provença, 253</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Sorellas%2C+Barcelona&query_place_id=ChIJay-jcAKXpBIRZ8E0zsmM4GA" target="_blank" style="--accent:#008060" data-lat="41.3908362" data-lng="2.1627721">
+          <div class="card-top">
+            <span class="card-name">Sorellas</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer d'Aragó, 247</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Tasc%C3%B3n%2C+Barcelona&query_place_id=ChIJj_fPzJKipBIR_a25vw16RI4" target="_blank" style="--accent:#008060" data-lat="41.3901598" data-lng="2.1649551">
+          <div class="card-top">
+            <span class="card-name">Tascón</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 42</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=THE-ARE%2C+Barcelona&query_place_id=ChIJX1xEFACjpBIRlVAIracROTY" target="_blank" style="--accent:#008060" data-lat="41.3916369" data-lng="2.16241">
+          <div class="card-top">
+            <span class="card-name">THE-ARE</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 77</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Thinking+MU+Rossell%C3%B3+Store%2C+Barcelona&query_place_id=ChIJ3Y2HsfqjpBIRDGMBOQrjmLc" target="_blank" style="--accent:#008060" data-lat="41.3946793" data-lng="2.159332">
+          <div class="card-top">
+            <span class="card-name">Thinking MU Rosselló Store</span>
+            <span class="pill" style="background:rgba(0,128,96,.13);color:#008060;border-color:rgba(0,128,96,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Carrer del Rosselló, 220</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=TwoJeys+Barcelona%2C+Barcelona&query_place_id=ChIJqQH18G2jpBIRVuktkULfYMU" target="_blank" style="--accent:#008060" data-lat="41.3901598" data-lng="2.1649551">
+          <div class="card-top">
+            <span class="card-name">TwoJeys Barcelona</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#008060">Eixample</div>
+          <div class="card-addr">Rambla de Catalunya, 42</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="gracia">
+      <div class="section-header">
+        <div class="section-dot" style="background:#00956f"></div>
+        <h2 class="section-title">Gràcia</h2>
+        <span class="section-count">13 stores</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=All+Yours+-+Perfumer%C3%ADa+Nicho+y+Cosm%C3%A9tica+Clean+Beauty%2C+Barcelona&query_place_id=ChIJpfRljyGjpBIR4JLBs_42JTg" target="_blank" style="--accent:#00956f" data-lat="41.4037779" data-lng="2.1568552">
+          <div class="card-top">
+            <span class="card-name">All Yours - Perfumería Nicho y Cosmética Clean Beauty</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer de Verdi, 29</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Antonieta%2C+Barcelona&query_place_id=ChIJvSbgkLyipBIRniLZ7c4AlqM" target="_blank" style="--accent:#00956f" data-lat="41.4030436" data-lng="2.1591418">
+          <div class="card-top">
+            <span class="card-name">Antonieta</span>
+            <span class="pill" style="background:rgba(0,149,111,.13);color:#00956f;border-color:rgba(0,149,111,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer de Torrijos, 15</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=dubblefilm%2C+Barcelona&query_place_id=ChIJpSnbSvijpBIRozUY8lrlJsM" target="_blank" style="--accent:#00956f" data-lat="41.4038617" data-lng="2.1569498">
+          <div class="card-top">
+            <span class="card-name">dubblefilm</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Photography</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer de Verdi, 28</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Matcha+Jeans%2C+Barcelona&query_place_id=ChIJI7K45-ajpBIRajnIhhXudEw" target="_blank" style="--accent:#00956f" data-lat="41.4006948" data-lng="2.1630411">
+          <div class="card-top">
+            <span class="card-name">Matcha Jeans</span>
+            <span class="pill" style="background:rgba(0,149,111,.13);color:#00956f;border-color:rgba(0,149,111,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer de Milà i Fontanals, 14</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Maymoo%2C+Barcelona&query_place_id=ChIJp6aktiSjpBIRKrkVED2WCqY" target="_blank" style="--accent:#00956f" data-lat="41.3994669" data-lng="2.1557674">
+          <div class="card-top">
+            <span class="card-name">Maymoo</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer Gran de Gràcia, 55</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Nana+Banana%2C+Barcelona&query_place_id=ChIJjU8x-7yipBIR16eveNJv37I" target="_blank" style="--accent:#00956f" data-lat="41.4037763" data-lng="2.1569963">
+          <div class="card-top">
+            <span class="card-name">Nana Banana</span>
+            <span class="pill" style="background:rgba(0,149,111,.13);color:#00956f;border-color:rgba(0,149,111,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer de Verdi, 24</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Pura%2C+Barcelona&query_place_id=ChIJ5XkYkPejpBIRMwAhIlIHM_M" target="_blank" style="--accent:#00956f" data-lat="41.40069" data-lng="2.1543179">
+          <div class="card-top">
+            <span class="card-name">Pura</span>
+            <span class="pill" style="background:rgba(0,149,111,.13);color:#00956f;border-color:rgba(0,149,111,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer Gran de Gràcia, 91</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Re-Cuir+Gr%C3%A0cia%2C+Barcelona&query_place_id=ChIJdzqN7cqjpBIRQOjjFZogjx4" target="_blank" style="--accent:#00956f" data-lat="41.3998859" data-lng="2.1528562">
+          <div class="card-top">
+            <span class="card-name">Re-Cuir Gràcia</span>
+            <span class="pill" style="background:rgba(0,149,111,.13);color:#00956f;border-color:rgba(0,149,111,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer de l'Oreneta, 2</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Saigu+Cosmetics+Lab%2C+Barcelona&query_place_id=ChIJgx65JoejpBIRxarkigYrd1o" target="_blank" style="--accent:#00956f" data-lat="41.4021953" data-lng="2.1590039">
+          <div class="card-top">
+            <span class="card-name">Saigu Cosmetics Lab</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Travessera de Gràcia, 185</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Tascon%2C+Barcelona&query_place_id=ChIJU8fR7JeipBIROgYNuRrwYBA" target="_blank" style="--accent:#00956f" data-lat="41.399838" data-lng="2.1556084">
+          <div class="card-top">
+            <span class="card-name">Tascon</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer Gran de Gràcia, 72</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Tasc%C3%B3n%2C+Barcelona&query_place_id=ChIJm0cUK5eipBIR9wOHFMLq9Nk" target="_blank" style="--accent:#00956f" data-lat="41.3901598" data-lng="2.1649551">
+          <div class="card-top">
+            <span class="card-name">Tascón</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Av. Diagonal, 462</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=The+Garden+Store%2C+Barcelona&query_place_id=ChIJlwstG_yjpBIRXktGV4zKows" target="_blank" style="--accent:#00956f" data-lat="41.3979069" data-lng="2.1582653">
+          <div class="card-top">
+            <span class="card-name">The Garden Store</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Pg. de Gràcia, 128</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Twenty+One+Cycling%2C+Barcelona&query_place_id=ChIJGTXl_JujpBIREqvWczeM8Ks" target="_blank" style="--accent:#00956f" data-lat="41.4008094" data-lng="2.164848">
+          <div class="card-top">
+            <span class="card-name">Twenty One Cycling</span>
+            <span class="pill" style="background:rgba(249,115,22,.1);color:#fb923c;border-color:rgba(249,115,22,.2)">Cycling</span>
+          </div>
+          <div class="card-hood" style="color:#00956f">Gràcia</div>
+          <div class="card-addr">Carrer de Còrsega, 425</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="sarria-sant-gervasi">
+      <div class="section-header">
+        <div class="section-dot" style="background:#00aa7e"></div>
+        <h2 class="section-title">Sarrià-Sant Gervasi</h2>
+        <span class="section-count">20 stores</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=All+Yours%2C+Barcelona&query_place_id=ChIJyXnlvDSZpBIRyqYkUxluWL4" target="_blank" style="--accent:#00aa7e" data-lat="41.3945778" data-lng="2.1437864">
+          <div class="card-top">
+            <span class="card-name">All Yours</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer de Calvet, 36</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Aware%2C+Barcelona&query_place_id=ChIJwWwrk56ipBIRBMoCktml960" target="_blank" style="--accent:#00aa7e" data-lat="41.3966843" data-lng="2.14687">
+          <div class="card-top">
+            <span class="card-name">Aware</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer de Marià Cubí, 100</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=BAYMO%2C+Barcelona&query_place_id=ChIJISV0ElyZpBIRdF2W9EL3zc8" target="_blank" style="--accent:#00aa7e" data-lat="41.3998742" data-lng="2.1506778">
+          <div class="card-top">
+            <span class="card-name">BAYMO</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer de Laforja, 73</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Bitrix+Kids%2C+Barcelona&query_place_id=ChIJAQDwJnSYpBIR1Jt10EViaPA" target="_blank" style="--accent:#00aa7e" data-lat="41.3958394" data-lng="2.1439395">
+          <div class="card-top">
+            <span class="card-name">Bitrix Kids</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer d'Amigó, 46</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=CAMILA+CTG%2C+Barcelona&query_place_id=ChIJ8TC-Kw2YpBIRbrPbXxSzbPQ" target="_blank" style="--accent:#00aa7e" data-lat="41.4477858" data-lng="2.2114669">
+          <div class="card-top">
+            <span class="card-name">CAMILA CTG</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer de Calaf, 14</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Growold%2C+Barcelona&query_place_id=ChIJRZ8cgW2jpBIR_N1W3_03mCg" target="_blank" style="--accent:#00aa7e" data-lat="41.3953812" data-lng="2.1475991">
+          <div class="card-top">
+            <span class="card-name">Growold</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">C/ de Muntaner, 263</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=jcApotecari%2C+Barcelona&query_place_id=ChIJMeelHUGYpBIRETxB5pU_PgA" target="_blank" style="--accent:#00aa7e" data-lat="41.3991404" data-lng="2.1221629">
+          <div class="card-top">
+            <span class="card-name">jcApotecari</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer Major de Sarrià, 96</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=La+Festa+d%27Ol%C3%ADvia%2C+Barcelona&query_place_id=ChIJK9WwAnWYpBIRChr11Ysbs0Y" target="_blank" style="--accent:#00aa7e" data-lat="41.3973512" data-lng="2.1423496">
+          <div class="card-top">
+            <span class="card-name">La Festa d'Olívia</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer del Rector Ubach, 54</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Laagam%2C+Barcelona&query_place_id=ChIJ__9Q8p2ipBIRuNsuqqZYiiQ" target="_blank" style="--accent:#00aa7e" data-lat="41.3951542" data-lng="2.1445238">
+          <div class="card-top">
+            <span class="card-name">Laagam</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer de Marià Cubí, 191</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Lady+Pipa%2C+Barcelona&query_place_id=ChIJ6z2HKSWjpBIRUfP9B0xYlnU" target="_blank" style="--accent:#00aa7e" data-lat="41.3981921" data-lng="2.1464505">
+          <div class="card-top">
+            <span class="card-name">Lady Pipa</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer dels Madrazo, 105</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Nunu+Barcelona%2C+Barcelona&query_place_id=ChIJ2-Ec4T-jpBIRGqUj4qV2dh4" target="_blank" style="--accent:#00aa7e" data-lat="41.3947171" data-lng="2.1451914">
+          <div class="card-top">
+            <span class="card-name">Nunu Barcelona</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer d'Amigó, 23</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=PDPAOLA%2C+Barcelona&query_place_id=ChIJw9xW3l6jpBIRmwQ2LezN0Gw" target="_blank" style="--accent:#00aa7e" data-lat="41.3941" data-lng="2.14882">
+          <div class="card-top">
+            <span class="card-name">PDPAOLA</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Av. Diagonal, 572</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Portico+Concept%2C+Barcelona&query_place_id=ChIJe_pMEwCZpBIR51dnb4jdRiE" target="_blank" style="--accent:#00aa7e" data-lat="41.3938201" data-lng="2.1406405">
+          <div class="card-top">
+            <span class="card-name">Portico Concept</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer Francesc Pérez Cabrero, 1</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Ramsos.%2C+Barcelona&query_place_id=ChIJsyLFwFKZpBIRQ7qjZe-8b5g" target="_blank" style="--accent:#00aa7e" data-lat="41.3950402" data-lng="2.1448351">
+          <div class="card-top">
+            <span class="card-name">Ramsos.</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer d'Amigó, 61</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Sohhan%2C+Barcelona&query_place_id=ChIJ9WXb8MSjpBIRoZiDKVmWH48" target="_blank" style="--accent:#00aa7e" data-lat="41.3939271" data-lng="2.146286">
+          <div class="card-top">
+            <span class="card-name">Sohhan</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Travessera de Gràcia, 14</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Swell+Concept%2C+Barcelona&query_place_id=ChIJg6TSJHCZpBIR8Y8NSZgq1rg" target="_blank" style="--accent:#00aa7e" data-lat="41.3981292" data-lng="2.1434396">
+          <div class="card-top">
+            <span class="card-name">Swell Concept</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer del Rector Ubach, 30</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=THE-ARE%2C+Barcelona&query_place_id=ChIJl0o6QMOjpBIRvlkSecEj4gk" target="_blank" style="--accent:#00aa7e" data-lat="41.3957006" data-lng="2.1452388">
+          <div class="card-top">
+            <span class="card-name">THE-ARE</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer de Marià Cubí, 160</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Tomates+Fritos%2C+Barcelona&query_place_id=ChIJBexGBJ6ipBIRufderWnqGVY" target="_blank" style="--accent:#00aa7e" data-lat="41.3952397" data-lng="2.1422979">
+          <div class="card-top">
+            <span class="card-name">Tomates Fritos</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer del Tenor Viñas, 7</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Velodrom%2C+Barcelona&query_place_id=ChIJLfflQHyipBIRAqZ4OecPN7Y" target="_blank" style="--accent:#00aa7e" data-lat="41.3962695" data-lng="2.1543869">
+          <div class="card-top">
+            <span class="card-name">Velodrom</span>
+            <span class="pill" style="background:rgba(249,115,22,.1);color:#fb923c;border-color:rgba(249,115,22,.2)">Cycling</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer del Comte de Salvatierra, 6</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Work+Your+Face%2C+Barcelona&query_place_id=ChIJYQ5rZnWZpBIRowBmTSBYRJY" target="_blank" style="--accent:#00aa7e" data-lat="41.3961301" data-lng="2.1419181">
+          <div class="card-top">
+            <span class="card-name">Work Your Face</span>
+            <span class="pill" style="background:rgba(0,170,126,.13);color:#00aa7e;border-color:rgba(0,170,126,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00aa7e">Sarrià-Sant Gervasi</div>
+          <div class="card-addr">Carrer de Calvet, 60</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="ciutat-vella">
+      <div class="section-header">
+        <div class="section-dot" style="background:#00bf8d"></div>
+        <h2 class="section-title">Ciutat Vella</h2>
+        <span class="section-count">36 stores</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=AL+CARRER+SKATE+SHOP%2C+Barcelona&query_place_id=ChIJt2-VXPyipBIRU1u2KqByRjk" target="_blank" style="--accent:#00bf8d" data-lat="41.3875784" data-lng="2.1807106">
+          <div class="card-top">
+            <span class="card-name">AL CARRER SKATE SHOP</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer d'en Tantarantana, 2</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Aleluya+Store%2C+Barcelona&query_place_id=ChIJqxs-yvWipBIRRSv5SG1m228" target="_blank" style="--accent:#00bf8d" data-lat="41.3837114" data-lng="2.1691196">
+          <div class="card-top">
+            <span class="card-name">Aleluya Store</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer d'Elisabets, 2</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Atelier+Madre%2C+Barcelona&query_place_id=ChIJj6Uq_IGjpBIR8wQTNwzOhnE" target="_blank" style="--accent:#00bf8d" data-lat="41.3856627" data-lng="2.1824002">
+          <div class="card-top">
+            <span class="card-name">Atelier Madre</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer del Rec, 20</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Blind+Box+Store%2C+Barcelona&query_place_id=ChIJxSb-soejpBIRkTLlXXtYSuI" target="_blank" style="--accent:#00bf8d" data-lat="41.3840256" data-lng="2.1739858">
+          <div class="card-top">
+            <span class="card-name">Blind Box Store</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Toys</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Portaferrissa, 27</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=CHANDAL%2C+Barcelona&query_place_id=ChIJJ3fwKfWipBIRvRrLcVFM4CI" target="_blank" style="--accent:#00bf8d" data-lat="41.3869116" data-lng="2.1813399">
+          <div class="card-top">
+            <span class="card-name">CHANDAL</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer d'en Tantarantana, 16</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=ColdCulture%2C+Barcelona&query_place_id=ChIJ85mmZgCjpBIRvY547P9q8bY" target="_blank" style="--accent:#00bf8d" data-lat="41.384699" data-lng="2.1715802">
+          <div class="card-top">
+            <span class="card-name">ColdCulture</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Canuda, 13</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Collect%2C+Barcelona&query_place_id=ChIJKSVwq1OjpBIRVYBTp5bH6To" target="_blank" style="--accent:#00bf8d" data-lat="41.3837416" data-lng="2.1746173">
+          <div class="card-top">
+            <span class="card-name">Collect</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Palla, 25</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Coolligan%2C+Barcelona&query_place_id=ChIJUevVCsCjpBIRioBjaHGXrEk" target="_blank" style="--accent:#00bf8d" data-lat="41.3835803" data-lng="2.1822316">
+          <div class="card-top">
+            <span class="card-name">Coolligan</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Pg. del Born, 24</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=DesignPlace%2C+Barcelona&query_place_id=ChIJnQkQeveipBIR6DEjS5vKwvs" target="_blank" style="--accent:#00bf8d" data-lat="41.3835983" data-lng="2.1739292">
+          <div class="card-top">
+            <span class="card-name">DesignPlace</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer del Pi, 11</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=DesignPlace%2C+Barcelona&query_place_id=ChIJ98JSypKjpBIRY2RUYfd1pXQ" target="_blank" style="--accent:#00bf8d" data-lat="41.3848806" data-lng="2.1677146">
+          <div class="card-top">
+            <span class="card-name">DesignPlace</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer dels Tallers, 44</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=DesignPlace%2C+Barcelona&query_place_id=ChIJbwil5gyjpBIREZ2OB56yWLg" target="_blank" style="--accent:#00bf8d" data-lat="41.3827589" data-lng="2.1713106">
+          <div class="card-top">
+            <span class="card-name">DesignPlace</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer del Carme, 3</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=DesignPlace%2C+Barcelona&query_place_id=ChIJZe8ipiOjpBIRbIIFiWa_o7Q" target="_blank" style="--accent:#00bf8d" data-lat="41.3821483" data-lng="2.1735441">
+          <div class="card-top">
+            <span class="card-name">DesignPlace</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer del Cardenal Casañas, 19</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=DesignPlace%2C+Barcelona&query_place_id=ChIJ3eAkAIejpBIRD-xUXg1NaEo" target="_blank" style="--accent:#00bf8d" data-lat="41.381333" data-lng="2.1762537">
+          <div class="card-top">
+            <span class="card-name">DesignPlace</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer d'Avinyó, 12</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=DesignPlace%2C+Barcelona&query_place_id=ChIJ80fbdgCjpBIRSMEXeaem--c" target="_blank" style="--accent:#00bf8d" data-lat="41.3865699" data-lng="2.1733829">
+          <div class="card-top">
+            <span class="card-name">DesignPlace</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer Comtal, 15</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=DesignPlace%2C+Barcelona&query_place_id=ChIJIW1RBeajpBIRTLyHskdFx1E" target="_blank" style="--accent:#00bf8d" data-lat="41.3817143" data-lng="2.1752178">
+          <div class="card-top">
+            <span class="card-name">DesignPlace</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Boqueria, 34</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=DesignPlace%2C+Barcelona&query_place_id=ChIJYbFJdHujpBIRUbAJiqraYzU" target="_blank" style="--accent:#00bf8d" data-lat="41.3851616" data-lng="2.1713965">
+          <div class="card-top">
+            <span class="card-name">DesignPlace</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de Santa Anna, 12</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Eme+Studios%2C+Barcelona&query_place_id=ChIJCTd-xwejpBIRVIgWjdRJXMM" target="_blank" style="--accent:#00bf8d" data-lat="41.3846417" data-lng="2.1730373">
+          <div class="card-top">
+            <span class="card-name">Eme Studios</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer del Duc, 14</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Fake+Gods%2C+Barcelona&query_place_id=ChIJA6BqUmajpBIR8t2Uy2GXb6c" target="_blank" style="--accent:#00bf8d" data-lat="41.3842452" data-lng="2.1733446">
+          <div class="card-top">
+            <span class="card-name">Fake Gods</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer del Duc, 8</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Growold%2C+Barcelona&query_place_id=ChIJZZ30vv6ipBIRWFpKocV8NTg" target="_blank" style="--accent:#00bf8d" data-lat="41.3845299" data-lng="2.1805557">
+          <div class="card-top">
+            <span class="card-name">Growold</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer dels Banys Vells, 6</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=La+Veintinueve+Banys+Nous%2C+Barcelona&query_place_id=ChIJye3OJfiipBIRcu17_am-58E" target="_blank" style="--accent:#00bf8d" data-lat="41.3824081" data-lng="2.1749409">
+          <div class="card-top">
+            <span class="card-name">La Veintinueve Banys Nous</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer dels Banys Nous, 14</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Leather+Bags+Corium%2C+Barcelona&query_place_id=ChIJr-H7SMajpBIRt35dp4hLTa0" target="_blank" style="--accent:#00bf8d" data-lat="41.3837" data-lng="2.1747">
+          <div class="card-top">
+            <span class="card-name">Leather Bags Corium</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Cucurulla, 5</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Leather+Bags+Corium%2C+Barcelona&query_place_id=ChIJ7ff1kYGjpBIR0CmxlPV8WYQ" target="_blank" style="--accent:#00bf8d" data-lat="41.3852739" data-lng="2.171529">
+          <div class="card-top">
+            <span class="card-name">Leather Bags Corium</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de Santa Anna, 18</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Meller+Store%2C+Barcelona&query_place_id=ChIJS2TGGgCjpBIR3aiqd-00xGA" target="_blank" style="--accent:#00bf8d" data-lat="41.3834689" data-lng="2.172852">
+          <div class="card-top">
+            <span class="card-name">Meller Store</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Portaferrissa, 18</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Miista%2C+Barcelona&query_place_id=ChIJVVXJL_6ipBIRQBmTvXM5omk" target="_blank" style="--accent:#00bf8d" data-lat="41.3833197" data-lng="2.1836513">
+          <div class="card-top">
+            <span class="card-name">Miista</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Av. del Marquès de l'Argentera, 1</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Moco+Museum%2C+Barcelona&query_place_id=ChIJOXLdBbKjpBIRYATfxHt8Qok" target="_blank" style="--accent:#00bf8d" data-lat="41.3846902" data-lng="2.1815313">
+          <div class="card-top">
+            <span class="card-name">Moco Museum</span>
+            <span class="pill" style="background:rgba(99,102,241,.1);color:#818cf8;border-color:rgba(99,102,241,.2)">Arts</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de Montcada, 25</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Newcop+Barcelona+-%2C+Barcelona&query_place_id=ChIJOZqQsPejpBIR90gBPFitDZM" target="_blank" style="--accent:#00bf8d" data-lat="41.3855288" data-lng="2.1740715">
+          <div class="card-top">
+            <span class="card-name">Newcop Barcelona -</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de Duran i Bas, 5</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=NUDE+PROJECT%2C+Barcelona&query_place_id=ChIJ67FOja6jpBIRIkHq-jpluRo" target="_blank" style="--accent:#00bf8d" data-lat="41.3848543" data-lng="2.1727666">
+          <div class="card-top">
+            <span class="card-name">NUDE PROJECT</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Canuda, 37</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Re-Cuir%2C+Barcelona&query_place_id=ChIJCdwIDMKjpBIR6_r5MywmX98" target="_blank" style="--accent:#00bf8d" data-lat="41.383902" data-lng="2.1828477">
+          <div class="card-top">
+            <span class="card-name">Re-Cuir</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de l'Esparteria, 3</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Re-Cuir%2C+Barcelona&query_place_id=ChIJdTOFtv6ipBIReO5OLI_b-sw" target="_blank" style="--accent:#00bf8d" data-lat="41.3845458" data-lng="2.1798112">
+          <div class="card-top">
+            <span class="card-name">Re-Cuir</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer dels Cotoners, 14</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Re-Cuir+El+G%C3%B2tic%2C+Barcelona&query_place_id=ChIJmSXIZUyjpBIRFGXMOLSTe1Q" target="_blank" style="--accent:#00bf8d" data-lat="41.3827406" data-lng="2.1746908">
+          <div class="card-top">
+            <span class="card-name">Re-Cuir El Gòtic</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer dels Banys Nous, 18</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Scuffers%2C+Barcelona&query_place_id=ChIJca-_XgyjpBIRD8NGC9FVbu0" target="_blank" style="--accent:#00bf8d" data-lat="41.3846417" data-lng="2.1730373">
+          <div class="card-top">
+            <span class="card-name">Scuffers</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer del Duc, 14</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=SNKRZ+Garden%2C+Barcelona&query_place_id=ChIJxXaQuUGjpBIRT8aFqlPGex8" target="_blank" style="--accent:#00bf8d" data-lat="41.3847444" data-lng="2.1721192">
+          <div class="card-top">
+            <span class="card-name">SNKRZ Garden</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Canuda, 23</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=SSSTUFFF%2C+Barcelona&query_place_id=ChIJOdvUH9ajpBIRRbJXd8j7Q2w" target="_blank" style="--accent:#00bf8d" data-lat="41.3841585" data-lng="2.1733287">
+          <div class="card-top">
+            <span class="card-name">SSSTUFFF</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer del Duc, 7</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Tropicfeel+Pop-up+Store%2C+Barcelona&query_place_id=ChIJFfKMqAmjpBIRe3-_t0Lv4Vo" target="_blank" style="--accent:#00bf8d" data-lat="41.3836675" data-lng="2.1733946">
+          <div class="card-top">
+            <span class="card-name">Tropicfeel Pop-up Store</span>
+            <span class="pill" style="background:rgba(0,191,141,.13);color:#00bf8d;border-color:rgba(0,191,141,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Portaferrissa, 28</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Twojeys%2C+Barcelona&query_place_id=ChIJMW3LgZejpBIRdG2R46cyshc" target="_blank" style="--accent:#00bf8d" data-lat="41.384858" data-lng="2.1729874">
+          <div class="card-top">
+            <span class="card-name">Twojeys</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer de la Canuda, 24</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=VIBAe%2C+Barcelona&query_place_id=ChIJ3wHjtoCjpBIRdd1vYw54Qhw" target="_blank" style="--accent:#00bf8d" data-lat="41.3848296" data-lng="2.1684799">
+          <div class="card-top">
+            <span class="card-name">VIBAe</span>
+            <span class="pill" style="background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.2)">Footwear</span>
+          </div>
+          <div class="card-hood" style="color:#00bf8d">Ciutat Vella</div>
+          <div class="card-addr">Carrer dels Tallers, 49</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="les-corts">
+      <div class="section-header">
+        <div class="section-dot" style="background:#33c99e"></div>
+        <h2 class="section-title">Les Corts</h2>
+        <span class="section-count">10 stores</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Blue+Banana%2C+Barcelona&query_place_id=ChIJn2rA5F2ZpBIRrNAIQP4-Kaw" target="_blank" style="--accent:#33c99e" data-lat="41.3988188" data-lng="2.1695793">
+          <div class="card-top">
+            <span class="card-name">Blue Banana</span>
+            <span class="pill" style="background:rgba(51,201,158,.13);color:#33c99e;border-color:rgba(51,201,158,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Centro Comercial L’Illa, Av. Diagonal</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Bomboner%C3%ADa+Pons%2C+Barcelona&query_place_id=ChIJh_510riZpBIRanXxiGlsIng" target="_blank" style="--accent:#33c99e" data-lat="41.3911173" data-lng="2.1320668">
+          <div class="card-top">
+            <span class="card-name">Bombonería Pons</span>
+            <span class="pill" style="background:rgba(217,119,6,.1);color:#d97706;border-color:rgba(217,119,6,.2)">Chocolate</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Carrer de la Nau Santa Maria, 3</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Cocunat%2C+Barcelona&query_place_id=ChIJz3xxFwCZpBIR-0CedQa4iYk" target="_blank" style="--accent:#33c99e" data-lat="41.3848832" data-lng="2.1122802">
+          <div class="card-top">
+            <span class="card-name">Cocunat</span>
+            <span class="pill" style="background:rgba(236,72,153,.1);color:#f472b6;border-color:rgba(236,72,153,.2)">Beauty</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Av. Diagonal, 583</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Ecoalf%2C+Barcelona&query_place_id=ChIJZ5WL5VqjpBIRU_pepYk0Oik" target="_blank" style="--accent:#33c99e" data-lat="41.3988188" data-lng="2.1695793">
+          <div class="card-top">
+            <span class="card-name">Ecoalf</span>
+            <span class="pill" style="background:rgba(51,201,158,.13);color:#33c99e;border-color:rgba(51,201,158,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Av. Diagonal, 557</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=elPulpo%2C+Barcelona&query_place_id=ChIJL7_rVg2ZpBIRMPfKkXZB61U" target="_blank" style="--accent:#33c99e" data-lat="41.3895165" data-lng="2.134703">
+          <div class="card-top">
+            <span class="card-name">elPulpo</span>
+            <span class="pill" style="background:rgba(51,201,158,.13);color:#33c99e;border-color:rgba(51,201,158,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Centro comercial L'illa, Av. Diagonal</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=La+Fiesta+de+Olivia%2C+Barcelona&query_place_id=ChIJ1Yc3QyuZpBIR6LaC1ltEPrY" target="_blank" style="--accent:#33c99e" data-lat="41.3988188" data-lng="2.1695793">
+          <div class="card-top">
+            <span class="card-name">La Fiesta de Olivia</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Av. Diagonal, C.C. l'Illa Diagonal</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Miphai%2C+Barcelona&query_place_id=ChIJv-QShqGZpBIRGaA_vCo3hao" target="_blank" style="--accent:#33c99e" data-lat="41.3871" data-lng="2.1209999">
+          <div class="card-top">
+            <span class="card-name">Miphai</span>
+            <span class="pill" style="background:rgba(51,201,158,.13);color:#33c99e;border-color:rgba(51,201,158,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Av. Diagonal, 617 - 619</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=PDPAOLA%2C+Barcelona&query_place_id=ChIJawqE-keZpBIRWfTm8G2Wk48" target="_blank" style="--accent:#33c99e" data-lat="41.3868532" data-lng="2.1328481">
+          <div class="card-top">
+            <span class="card-name">PDPAOLA</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Carrer de Déu i Mata, 69-99</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Singularu%2C+Barcelona&query_place_id=ChIJtzgiKEiZpBIRxmueWb7sopI" target="_blank" style="--accent:#33c99e" data-lat="41.3988188" data-lng="2.1695793">
+          <div class="card-top">
+            <span class="card-name">Singularu</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">CC. L' Illa Diagonal, Av. Diagonal</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Tropicfeel+Store+Illa+Diagonal%2C+Barcelona&query_place_id=ChIJLQHsRhuZpBIRm-fO0ItbuDk" target="_blank" style="--accent:#33c99e" data-lat="41.3988188" data-lng="2.1695793">
+          <div class="card-top">
+            <span class="card-name">Tropicfeel Store Illa Diagonal</span>
+            <span class="pill" style="background:rgba(51,201,158,.13);color:#33c99e;border-color:rgba(51,201,158,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#33c99e">Les Corts</div>
+          <div class="card-addr">Av. Diagonal, 557</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="other">
+      <div class="section-header">
+        <div class="section-dot" style="background:#66d4af"></div>
+        <h2 class="section-title">Other Barrios</h2>
+        <span class="section-count">9 stores</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Blue+Banana+%28Maquinista%29%2C+Barcelona&query_place_id=ChIJSxjR99K9pBIRVwP-2qUWvME" target="_blank" style="--accent:#66d4af" data-lat="41.4427541" data-lng="2.2002297">
+          <div class="card-top">
+            <span class="card-name">Blue Banana (Maquinista)</span>
+            <span class="pill" style="background:rgba(102,212,175,.13);color:#66d4af;border-color:rgba(102,212,175,.25)">Apparel</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">Carrer de Potosí, 2</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Bomboneria+Pons%2C+Barcelona&query_place_id=ChIJZzrB0pqYpBIRN5Qg6eWDNWA" target="_blank" style="--accent:#66d4af" data-lat="41.3713441" data-lng="2.1371204">
+          <div class="card-top">
+            <span class="card-name">Bomboneria Pons</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">Carrer d'Olzinelles, 78</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Joy+Libros%2C+Barcelona&query_place_id=ChIJHfa2f6a9pBIRhBt32MsXs4E" target="_blank" style="--accent:#66d4af" data-lat="41.4261924" data-lng="2.1825406">
+          <div class="card-top">
+            <span class="card-name">Joy Libros</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Books</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">Carrer de Pardo, 6</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Lluna+de+Paper%2C+Barcelona&query_place_id=ChIJW54LDUa9pBIRPcwldZMxzP4" target="_blank" style="--accent:#66d4af" data-lat="41.4321368" data-lng="2.1602574">
+          <div class="card-top">
+            <span class="card-name">Lluna de Paper</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Books</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">Carrer de Feliu i Codina, 6</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Miramira%2C+Barcelona&query_place_id=ChIJQd87Ena9pBIRrqE4_4IHuHI" target="_blank" style="--accent:#66d4af" data-lat="41.4427541" data-lng="2.2002297">
+          <div class="card-top">
+            <span class="card-name">Miramira</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">Carrer de Potosí, 2</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Prime+Recovr%2C+Barcelona&query_place_id=ChIJ-5xhu0e9pBIRiyUx6NNYGzg" target="_blank" style="--accent:#66d4af" data-lat="41.4321892" data-lng="2.2181355">
+          <div class="card-top">
+            <span class="card-name">Prime Recovr</span>
+            <span class="pill" style="background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.2)">Home</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">Carrer Andreu Soler, 7</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=SCOOTWORLD+BARCELONA%2C+Barcelona&query_place_id=ChIJ0Z8tBVWjpBIRfE14yhumcOc" target="_blank" style="--accent:#66d4af" data-lat="41.4093617" data-lng="2.2059077">
+          <div class="card-top">
+            <span class="card-name">SCOOTWORLD BARCELONA</span>
+            <span class="pill" style="background:rgba(249,115,22,.1);color:#fb923c;border-color:rgba(249,115,22,.2)">Sports</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">Carrer de Provençals, 71</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Singularu%2C+Barcelona&query_place_id=ChIJq3-VAhaZpBIRzfFauoLQ-N8" target="_blank" style="--accent:#66d4af" data-lat="41.363" data-lng="2.1313">
+          <div class="card-top">
+            <span class="card-name">Singularu</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">Avinguda de la Granvia</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+        <a class="card" href="https://www.google.com/maps/search/?api=1&query=Singularu%2C+Barcelona&query_place_id=ChIJjR7RLey9pBIRWDY7gYfhRyo" target="_blank" style="--accent:#66d4af" data-lat="41.4427541" data-lng="2.2002297">
+          <div class="card-top">
+            <span class="card-name">Singularu</span>
+            <span class="pill" style="background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.2)">Jewellery</span>
+          </div>
+          <div class="card-hood" style="color:#66d4af">Other Barrios</div>
+          <div class="card-addr">CC Westfield La Maquinista, Pont del Potosí</div>
+          <div class="card-maps">View on Maps →</div>
+        </a>
+      </div>
+    </section>
+</div>
+
+<div class="cta">
+  <div class="cta-text">Learn more about Shopify POS</div>
+  <div class="cta-link">shopify.com/pos</div>
+</div><script>
+function _haversine(lat1, lng1, lat2, lng2) {
+  var R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLng = (lng2-lng1)*Math.PI/180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2) +
+          Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*
+          Math.sin(dLng/2)*Math.sin(dLng/2);
+  return R*2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function nearMe() {
+  if (!navigator.geolocation) { alert('Geolocation not supported.'); return; }
+  var btn = document.getElementById('nearme-btn');
+  btn.textContent = 'Locating\u2026';
+  btn.disabled = true;
+  navigator.geolocation.getCurrentPosition(
+    function(p){ showNearest(p.coords.latitude, p.coords.longitude); },
+    function(e){
+      btn.textContent = 'Find stores near me'; btn.disabled = false;
+      alert(e.code===1 ? 'Location permission denied.' : 'Could not get location. Try again.');
+    },
+    { enableHighAccuracy:true, timeout:10000 }
+  );
+}
+
+function showNearest(uLat, uLng) {
+  var n = parseInt(document.getElementById('nearme-count').value, 10);
+  var cards = Array.from(document.querySelectorAll('a.card[data-lat]'));
+  var scored = cards.map(function(c){
+    return { c:c, d:_haversine(uLat,uLng,+c.dataset.lat,+c.dataset.lng) };
+  }).sort(function(a,b){ return a.d-b.d; }).slice(0,n);
+
+  var grid = document.getElementById('nearme-grid');
+  grid.innerHTML = '';
+  scored.forEach(function(s){
+    var clone = s.c.cloneNode(true);
+    clone.querySelectorAll('.dist-badge').forEach(function(b){ b.remove(); });
+    var badge = document.createElement('span');
+    badge.className = 'dist-badge';
+    badge.textContent = s.d < 1
+      ? Math.round(s.d*1000)+' m away'
+      : s.d.toFixed(1)+' km away';
+    var maps = clone.querySelector('.card-maps');
+    maps ? maps.parentNode.insertBefore(badge, maps) : clone.appendChild(badge);
+    grid.appendChild(clone);
+  });
+
+  document.getElementById('nearme-title').textContent =
+    scored.length+' nearest stores to your current location';
+  document.body.classList.add('nearme-active');
+  var btn = document.getElementById('nearme-btn');
+  btn.textContent = 'Find stores near me'; btn.disabled = false;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function exitNearMe() {
+  document.body.classList.remove('nearme-active');
+  document.getElementById('nearme-grid').innerHTML = '';
+}
+</script>
+</body>
+</html>
